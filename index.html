@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Shodh — Find Everything</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- HOME PAGE -->
+<div id="home-page">
+  <div class="home-center">
+    <div class="logo-wrap">
+      <div class="logo">Shodh</div>
+      <div class="tagline">Real web search, instantly.</div>
+    </div>
+
+    <div class="sbox-wrap" id="home-sbox-wrap">
+      <div class="sbox">
+        <span class="sicon">
+          <svg width="19" height="19" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <input id="home-input" class="sinput" type="text" autocomplete="off" spellcheck="false" aria-label="Search" placeholder="Search the web…"/>
+        <button class="icon-btn" id="home-voice-btn" title="Voice search">
+          <svg width="17" height="17" fill="none" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="home-clear-btn" title="Clear" style="display:none;">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sugg-box" id="home-sugg"></div>
+    </div>
+
+    <div class="home-btns">
+      <button class="hbtn" id="search-btn">Search</button>
+      <button class="hbtn" id="lucky-btn">I'm Feeling Lucky</button>
+      <button class="theme-btn" id="theme-btn" title="Toggle theme">🌙</button>
+    </div>
+
+    <div class="recent-wrap" id="recent-wrap" style="display:none;">
+      <div class="rec-head">
+        <span>Recent searches</span>
+        <button class="rec-clear" id="rec-clear-btn">Clear</button>
+      </div>
+      <div class="rec-chips" id="rec-chips"></div>
+    </div>
+  </div>
+  <div class="kbd-hint">Press <kbd>/</kbd> to search &nbsp;·&nbsp; <kbd>ESC</kbd> to clear</div>
+</div>
+
+<!-- RESULTS PAGE -->
+<div id="results-page" style="display:none;">
+  <div class="rhead">
+    <div class="rlogo" id="rlogo">Shodh</div>
+    <div class="sbox-wrap">
+      <div class="sbox">
+        <span class="sicon">
+          <svg width="17" height="17" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <input id="res-input" class="sinput" type="text" autocomplete="off" spellcheck="false" aria-label="Search"/>
+        <button class="icon-btn" id="res-voice-btn" title="Voice search">
+          <svg width="17" height="17" fill="none" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sugg-box" id="res-sugg"></div>
+    </div>
+    <button class="theme-btn" id="res-theme-btn" title="Toggle theme">🌙</button>
+  </div>
+
+  <div class="ftabs" id="ftabs">
+    <button class="ftab active" data-filter="all">All</button>
+    <button class="ftab" data-filter="images">Images</button>
+    <button class="ftab" data-filter="videos">Videos</button>
+    <button class="ftab" data-filter="news">News</button>
+    <button class="ftab" data-filter="shopping">Shopping</button>
+  </div>
+
+  <div class="rmeta" id="rmeta"></div>
+
+  <div id="loading-state" style="display:none;">
+    <div class="loading-wrap">
+      <div class="spinner"></div>
+      <p id="loading-text">Searching the web…</p>
+    </div>
+  </div>
+
+  <div id="error-state" style="display:none;">
+    <div class="empty-wrap">
+      <div class="empty-icon">⚠️</div>
+      <h3>Search error</h3>
+      <p id="error-msg"></p>
+      <button class="hbtn" id="retry-btn" style="margin-top:14px;">Try Again</button>
+    </div>
+  </div>
+
+  <div id="noresults-state" style="display:none;">
+    <div class="empty-wrap">
+      <div class="empty-icon">🔍</div>
+      <h3>No results found</h3>
+      <p>Try different keywords or check your spelling.</p>
+    </div>
+  </div>
+
+  <div class="rgrid" id="rgrid"></div>
+</div>
+
+<!-- Voice overlay -->
+<div id="voice-overlay" style="display:none;">
+  <div class="vmodal">
+    <button class="vclose" id="vclose">✕</button>
+    <div class="vring">
+      <svg width="42" height="42" fill="none" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="vstatus" id="vstatus">Listening…</div>
+    <div class="vhint">Speak now · ESC to cancel</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
